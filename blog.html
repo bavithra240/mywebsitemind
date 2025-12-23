@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mindfulness & Wellness Blog</title>
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #000;
+        overflow-x: hidden;
+    }
+
+    /* Fade-in Page Animation */
+    body {
+        animation: fadeIn 0.8s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Tabs */
+    .category-bar {
+        display: flex;
+        gap: 12px;
+        padding: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .category-bar button {
+        padding: 10px 18px;
+        border-radius: 25px;
+        border: 1px solid #d7d7d7;
+        background: #f8f8f8;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .category-bar button:hover {
+        transform: scale(1.05);
+    }
+
+    .category-bar .active {
+        border-color: #2a80ff;
+        color: #2a80ff;
+        background: #eef5ff;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 0;
+        font-size: 42px;
+        font-weight: bold;
+        animation: slideUp 0.6s ease;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Search Bar */
+    .search-container {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .search-container input {
+        width: 300px;
+        max-width: 90%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .search-container input:focus {
+        border-color: #2a80ff;
+        box-shadow: 0 0 5px rgba(42,128,255,0.3);
+    }
+
+    /* Grid */
+    .grid {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+    }
+
+    /* Card */
+    .card {
+        opacity: 0;
+        animation: fadeSlideUp 0.7s ease forwards;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: 0.3s;
+    }
+
+    /* Hover Zoom Animation */
+    .card:hover img {
+        transform: scale(1.05);
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .card-category {
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: #2a80ff;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .card-date {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 12px;
+    }
+
+    .card-title {
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 1.4;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-bottom: 10px;
+    }
+
+    .card-title:hover {
+        color: #2a80ff;
+    }
+
+    .card-excerpt {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.5;
+    }
+
+    /* Placeholder images */
+    .placeholder-img {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(120deg, #e0e0e0, #f5f5f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Category Tabs -->
+<div class="category-bar">
+    <button class="active" data-category="all">All Articles</button>
+    <button data-category="meditation">Meditation & Mindfulness</button>
+    <button data-category="stress">Stress & Anxiety</button>
+    <button data-category="sleep">Sleep</button>
+    <button data-category="mental">Mental Health</button>
+    <button data-category="growth">Personal Growth</button>
+</div>
+
+<h1 id="pageTitle">Mindfulness & Wellness</h1>
+
+<!-- Search Bar -->
+<div class="search-container">
+    <input type="text" id="search" placeholder="Search articles...">
+</div>
+
+<!-- Blog Cards Grid -->
+<div class="grid" id="cardGrid">
+
+    <!-- Meditation & Mindfulness Articles -->
+    <div class="card" data-category="meditation" data-title="7 mindfulness tips to help you stay calm this Christmas">
+        <div class="placeholder-img">Mindfulness Image</div>
+        <div class="card-content">
+            <div class="card-category">MEDITATION & MINDFULNESS</div>
+            <div class="card-date">11/20/25</div>
+            <div class="card-title">7 mindfulness tips to help you stay calm this Christmas</div>
+            <div class="card-excerpt">Discover simple mindfulness practices to navigate the holiday season with more peace and less stress.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="meditation stress" data-title="How to use mindfulness for anxiety 7 techniques that help">
+        <div class="placeholder-img">Anxiety Image</div>
+        <div class="card-content">
+            <div class="card-category">STRESS & ANXIETY • MEDITATION & MINDFULNESS</div>
+            <div class="card-date">11/20/25</div>
+            <div class="card-title">How to use mindfulness for anxiety: 7 techniques that help</div>
+            <div class="card-excerpt">Learn practical mindfulness techniques to manage anxiety symptoms and regain control of your thoughts.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="meditation" data-title="How to meditate with your baby yes it's possible">
+        <div class="placeholder-img">Parenting Image</div>
+        <div class="card-content">
+            <div class="card-category">MEDITATION & MINDFULNESS • PARENTING</div>
+            <div class="card-date">11/11/25</div>
+            <div class="card-title">How to meditate with your baby (yes, it's actually possible)</div>
+            <div class="card-excerpt">Find out how new parents can incorporate meditation into their busy schedules, even with a newborn.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="meditation stress" data-title="Feeling anxious Try the STOP technique for a quick reset">
+        <div class="placeholder-img">STOP Technique Image</div>
+        <div class="card-content">
+            <div class="card-category">MEDITATION & MINDFULNESS</div>
+            <div class="card-date">10/8/25</div>
+            <div class="card-title">Feeling anxious? Try the STOP technique for a quick reset</div>
+            <div class="card-excerpt">A simple 4-step mindfulness technique to help you pause and reset when anxiety strikes.</div>
+        </div>
+    </div>
+
+    <!-- Stress & Anxiety Articles -->
+    <div class="card" data-category="stress" data-title="5 science-backed ways to reduce stress in under 5 minutes">
+        <div class="placeholder-img">Stress Relief Image</div>
+        <div class="card-content">
+            <div class="card-category">STRESS & ANXIETY</div>
+            <div class="card-date">12/5/25</div>
+            <div class="card-title">5 science-backed ways to reduce stress in under 5 minutes</div>
+            <div class="card-excerpt">Quick, evidence-based techniques to calm your nervous system when you're feeling overwhelmed.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="stress mental" data-title="The connection between anxiety and perfectionism">
+        <div class="placeholder-img">Perfectionism Image</div>
+        <div class="card-content">
+            <div class="card-category">STRESS & ANXIETY • MENTAL HEALTH</div>
+            <div class="card-date">11/28/25</div>
+            <div class="card-title">The connection between anxiety and perfectionism</div>
+            <div class="card-excerpt">Explore how striving for perfection can fuel anxiety and learn healthier approaches to achievement.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="stress" data-title="Breathing techniques for immediate anxiety relief">
+        <div class="placeholder-img">Breathing Image</div>
+        <div class="card-content">
+            <div class="card-category">STRESS & ANXIETY</div>
+            <div class="card-date">10/15/25</div>
+            <div class="card-title">Breathing techniques for immediate anxiety relief</div>
+            <div class="card-excerpt">Three powerful breathing exercises that can calm anxiety symptoms in moments.</div>
+        </div>
+    </div>
+
+    <!-- Sleep Articles -->
+    <div class="card" data-category="sleep" data-title="The 10-3-2-1-0 sleep rule that's changing lives">
+        <div class="placeholder-img">Sleep Rule Image</div>
+        <div class="card-content">
+            <div class="card-category">SLEEP</div>
+            <div class="card-date">12/10/25</div>
+            <div class="card-title">The 10-3-2-1-0 sleep rule that's changing lives</div>
+            <div class="card-excerpt">A simple formula to optimize your evening routine for better sleep quality.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="sleep meditation" data-title="Bedtime meditation for deeper sleep">
+        <div class="placeholder-img">Sleep Meditation Image</div>
+        <div class="card-content">
+            <div class="card-category">SLEEP • MEDITATION & MINDFULNESS</div>
+            <div class="card-date">11/5/25</div>
+            <div class="card-title">Bedtime meditation for deeper sleep</div>
+            <div class="card-excerpt">A guided meditation practice to help you fall asleep faster and sleep more restfully.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="sleep stress" data-title="Why anxiety keeps you awake and how to break the cycle">
+        <div class="placeholder-img">Anxiety Sleep Image</div>
+        <div class="card-content">
+            <div class="card-category">SLEEP • STRESS & ANXIETY</div>
+            <div class="card-date">10/22/25</div>
+            <div class="card-title">Why anxiety keeps you awake and how to break the cycle</div>
+            <div class="card-excerpt">Understanding the anxiety-insomnia connection and practical strategies to improve sleep.</div>
+        </div>
+    </div>
+
+    <!-- Mental Health Articles -->
+    <div class="card" data-category="mental" data-title="Understanding depression: Signs, symptoms, and support">
+        <div class="placeholder-img">Depression Image</div>
+        <div class="card-content">
+            <div class="card-category">MENTAL HEALTH</div>
+            <div class="card-date">12/2/25</div>
+            <div class="card-title">Understanding depression: Signs, symptoms, and support</div>
+            <div class="card-excerpt">A comprehensive guide to recognizing depression and finding appropriate help and resources.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="mental growth" data-title="Building emotional resilience in challenging times">
+        <div class="placeholder-img">Resilience Image</div>
+        <div class="card-content">
+            <div class="card-category">MENTAL HEALTH • PERSONAL GROWTH</div>
+            <div class="card-date">11/15/25</div>
+            <div class="card-title">Building emotional resilience in challenging times</div>
+            <div class="card-excerpt">Strategies to strengthen your ability to bounce back from adversity and maintain mental wellbeing.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="mental meditation" data-title="Mindfulness-based cognitive therapy for depression">
+        <div class="placeholder-img">Therapy Image</div>
+        <div class="card-content">
+            <div class="card-category">MENTAL HEALTH • MEDITATION & MINDFULNESS</div>
+            <div class="card-date">10/30/25</div>
+            <div class="card-title">Mindfulness-based cognitive therapy for depression</div>
+            <div class="card-excerpt">How combining mindfulness practices with cognitive therapy can help prevent depressive relapse.</div>
+        </div>
+    </div>
+
+    <!-- Personal Growth Articles -->
+    <div class="card" data-category="growth" data-title="The power of habit: How to build lasting positive changes">
+        <div class="placeholder-img">Habits Image</div>
+        <div class="card-content">
+            <div class="card-category">PERSONAL GROWTH</div>
+            <div class="card-date">12/8/25</div>
+            <div class="card-title">The power of habit: How to build lasting positive changes</div>
+            <div class="card-excerpt">Science-backed methods for creating habits that stick and transform your life.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="growth mental" data-title="Overcoming imposter syndrome at work">
+        <div class="placeholder-img">Imposter Syndrome Image</div>
+        <div class="card-content">
+            <div class="card-category">PERSONAL GROWTH • MENTAL HEALTH</div>
+            <div class="card-date">11/25/25</div>
+            <div class="card-title">Overcoming imposter syndrome at work</div>
+            <div class="card-excerpt">Practical strategies to quiet your inner critic and recognize your true capabilities.</div>
+        </div>
+    </div>
+
+    <div class="card" data-category="growth meditation" data-title="Finding your purpose through mindfulness">
+        <div class="placeholder-img">Purpose Image</div>
+        <div class="card-content">
+            <div class="card-category">PERSONAL GROWTH • MEDITATION & MINDFULNESS</div>
+            <div class="card-date">10/18/25</div>
+            <div class="card-title">Finding your purpose through mindfulness</div>
+            <div class="card-excerpt">How contemplative practices can help clarify what truly matters to you in life.</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Set up initial animations for cards
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    });
+
+    // Search Filter
+    const searchInput = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+    const pageTitle = document.getElementById("pageTitle");
+
+    searchInput.addEventListener("input", function() {
+        const value = this.value.toLowerCase();
+        const activeCategory = document.querySelector('.category-bar .active').getAttribute('data-category');
+        
+        filterCards(value, activeCategory);
+    });
+
+    // Category filtering
+    const tabs = document.querySelectorAll(".category-bar button");
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            document.querySelector(".category-bar .active")?.classList.remove("active");
+            tab.classList.add("active");
+            
+            // Update page title based on selected category
+            if (tab.getAttribute('data-category') === 'all') {
+                pageTitle.textContent = "Mindfulness & Wellness";
+            } else {
+                pageTitle.textContent = tab.textContent;
+            }
+            
+            // Filter cards based on selected category and current search
+            const searchValue = searchInput.value.toLowerCase();
+            filterCards(searchValue, tab.getAttribute('data-category'));
+        });
+    });
+
+    // Function to filter cards based on search and category
+    function filterCards(searchValue, category) {
+        cards.forEach(card => {
+            const title = card.getAttribute("data-title").toLowerCase();
+            const cardCategories = card.getAttribute("data-category").split(' ');
+            
+            const matchesSearch = title.includes(searchValue);
+            const matchesCategory = category === 'all' || cardCategories.includes(category);
+            
+            card.style.display = (matchesSearch && matchesCategory) ? "block" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

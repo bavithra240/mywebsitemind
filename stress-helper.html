@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relaxation & Stress Relief</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f6fbf9;
+    color:#333;
+}
+
+/* NAVIGATION */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:#172f00;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+nav h2{
+    color:#f3f6f5;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#f5f1f1;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#244700;
+}
+
+/* HEADER */
+.header{
+    padding:60px 8%;
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.header img{
+    width:45%;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.header-content h1{
+    font-size:38px;
+    color:#244700;
+}
+
+.header-content p{
+    margin-top:15px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* SECTION */
+.section{
+    padding:60px 8%;
+}
+
+.section h2{
+    font-size:30px;
+    color:#244700;
+    margin-bottom:20px;
+}
+
+.section p{
+    line-height:1.9;
+    margin-bottom:15px;
+    color:#244700;
+}
+
+/* IDENTIFY STRESS */
+.identify{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.card{
+    background:#244700;;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(255, 255, 255, 0.08);
+    color: #f1f9f6;
+}
+
+
+/* STEPS */
+.steps{
+    background:#244700;
+    border-radius:20px;
+    padding:40px;
+}
+
+.step{
+    margin-top:20px;
+    padding:18px;
+    background:#f1f9f6;
+    border-left:6px solid #244700;
+    border-radius:12px;
+}
+
+/* CLIENT REVIEWS */
+.reviews{
+    padding:60px 8%;
+    background:#f9fdfb;
+}
+
+.reviews h2{
+    text-align:center;
+    font-size:30px;
+    color:#244700;
+}
+
+.review-container{
+    margin-top:40px;
+    overflow:hidden;
+    position:relative;
+}
+
+.review-track{
+    display:flex;
+    gap:25px;
+    animation:scroll 25s linear infinite;
+}
+
+.review{
+    min-width:350px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.review img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.review p{
+    font-size:14px;
+    line-height:1.7;
+}
+
+.review h4{
+    margin-top:10px;
+    color:#244700;
+}
+
+@keyframes scroll{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+/* FOOTER */
+footer{
+    background:#193200;
+    color:#fff;
+    padding:50px 8%;
+}
+
+footer p{
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+    .header{
+        flex-direction:column;
+    }
+    .header img{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <h2>MindBloomPath</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Stress</a></li>
+        <li><a href="#">Relaxation</a></li>
+        <li><a href="#">Therapy</a></li>
+    </ul>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="nature/relax.jpg" alt="Relaxation">
+    <div class="header-content">
+        <h1>Relaxation & Stress Relief</h1>
+        <p>
+Stress is a natural reaction of the body when we face pressure, fear,
+overthinking, emotional overload, or unexpected challenges in life.
+It is the body's way of preparing us to respond to difficult situations.
+Short-term stress can sometimes be helpful, as it increases focus and alertness.
+However, when stress stays for a long period without relief, it becomes harmful.
+</p>
+
+<p>
+Long-term stress silently affects our mind, body, and daily life.
+It can disturb sleep patterns, reduce concentration, and create constant
+tiredness. Emotionally, stress may lead to irritation, anxiety,
+sadness, or loss of motivation. Physically, it can weaken the immune system,
+cause headaches, muscle tension, and digestive problems.
+</p>
+
+<p>
+Most people do not realize they are stressed because stress builds slowly.
+Ignoring stress can make small problems feel overwhelming.
+Understanding stress early and responding with relaxation techniques,
+positive thinking, and self-care is essential to protect mental well-being
+and maintain a balanced, peaceful life.
+</p>
+    </div>
+</div>
+
+<!-- WHAT IS STRESS -->
+<div class="section">
+    <h2>What is Stress?</h2>
+    <p>
+        Stress is the body's response to challenges or demands.  
+        Deadlines, financial pressure, family responsibilities,
+        fear of failure, and negative thinking are common reasons for stress.
+    </p>
+    <p>
+        Continuous stress can cause tiredness, anger, sleep problems,
+        lack of focus, and emotional imbalance.
+    </p>
+</div>
+
+<!-- IDENTIFY -->
+<div class="section">
+    <h2>How to Identify Stress?</h2>
+
+    <div class="identify">
+        <div class="card">😟 Constant worry and overthinking</div>
+        <div class="card">😴 Sleep disturbance or tiredness</div>
+        <div class="card">😡 Anger without reason</div>
+        <div class="card">💭 Negative thoughts repeating</div>
+    </div>
+</div>
+
+<!-- RELIEF STEPS -->
+<div class="section">
+    <h2>Steps to Relieve Stress</h2>
+
+    <div class="steps">
+        <div class="step">🌿 Practice deep breathing for 5 minutes daily</div>
+        <div class="step">🧘 Spend quiet time with yourself</div>
+        <div class="step">😄 Laugh, smile, and avoid negativity</div>
+        <div class="step">📖 Write your thoughts and release emotions</div>
+        <div class="step">🙏 Practice gratitude every day</div>
+    </div>
+</div>
+
+<!-- CLIENT REVIEWS -->
+<div class="reviews">
+    <h2>Client Stories</h2>
+
+    <div class="review-container">
+        <div class="review-track">
+
+            <div class="review">
+                <img src="clients/client.jpg">
+                <p>
+                    I was stressed all the time due to work pressure.
+                    After practicing relaxation steps daily, my sleep and peace improved.
+                </p>
+                <h4>- Anjali</h4>
+            </div>
+
+            <div class="review">
+                <img src="clients/client1.jpg">
+                <p>
+                    Stress affected my confidence.
+                    MindBloomPath helped me understand my emotions and calm my mind.
+                </p>
+                <h4>- Karthik</h4>
+            </div>
+
+            <div class="review">
+                <img src="clients/client3.jpg">
+                <p>
+                    Daily breathing and positive thinking changed my lifestyle completely.
+                </p>
+                <h4>- Meena</h4>
+            </div>
+
+            <!-- duplicate for smooth scroll -->
+            <div class="review">
+                <img src="clients/client2.jpg">
+                <p>
+                    I was stressed all the time due to work pressure.
+                    After practicing relaxation steps daily, my sleep and peace improved.
+                </p>
+                <h4>- Anjali</h4>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        Relaxation is not a luxury, it is a necessity.  
+        A calm mind brings clarity, strength, and happiness.
+        When stress reduces, life feels lighter and more meaningful.
+    </p>
+</footer>
+
+</body>
+</html>

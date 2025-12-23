@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindBloom Path — Daily Reflection</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Use user's color variables ====== */
+    :root {
+      --bg-color: #d0f1ae;
+      --snd-bg-color: #244700;
+      --snd-bg-light-color: #010301a9;
+      --text-color: #fff;
+      --main-color: #669933;
+      --deep-charcoal: #2c2c2c;
+      --accent-earth: #8B4513;
+      --muted-sage: #9CAF88;
+      --warm-gray: #6b6b6b;
+      --shadow-medium: rgba(0, 0, 0, 0.3);
+      --shadow-subtle: rgba(0, 0, 0, 0.08);
+      --dark-green: #244700;
+      --card: #fff;
+      --muted: #6b6b6b;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,Segoe UI,Roboto,Arial;
+      background: linear-gradient(180deg, var(--bg-color), #eef7e6);
+      color:var(--deep-charcoal);
+      padding:18px;
+    }
+
+    .wrap{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:240px 1fr 320px;gap:18px;align-items:start}
+    header.site-header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px;border-radius:10px;
+      background:linear-gradient(90deg,var(--card), #f7fff0);box-shadow:0 8px 24px var(--shadow-subtle);}
+    .logo-bubble{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--dark-green),var(--main-color));display:flex;align-items:center;justify-content:center;color:var(--text-color);font-weight:700;font-family:"Libre Baskerville"}
+    .title{font-family:"Libre Baskerville";font-size:22px}
+
+    /* left sidebar */
+    aside.left .card, aside.right .card, main .card {background:var(--card);padding:12px;border-radius:10px;box-shadow:0 8px 18px var(--shadow-subtle);border:1px solid rgba(0,0,0,0.03)}
+
+    .nav-list{list-style:none;padding:0;margin:0}
+    .nav-list li{padding:8px;border-radius:6px;color:var(--deep-charcoal);font-size:14px}
+    .nav-list li:hover{background:linear-gradient(90deg, rgba(102,153,51,0.08), rgba(36,71,0,0.04));cursor:pointer}
+
+    /* calendar */
+    .calendar{padding:12px}
+    .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+    .cal-day{background:linear-gradient(180deg,#ffffff,#fbfff6);border-radius:8px;min-height:84px;padding:8px;position:relative;border:1px solid rgba(0,0,0,0.04)}
+    .cal-day .date{position:absolute;right:8px;top:8px;font-size:12px;color:var(--warm-gray);font-weight:700}
+    .badge{display:inline-block;padding:4px 6px;border-radius:18px;font-size:11px;margin-top:6px;background:var(--muted-sage);color:#213214;border:1px solid rgba(0,0,0,0.04)}
+    .badge.small{padding:3px 5px;font-size:10px;border-radius:6px;margin-right:6px}
+
+    .cal-day .mood{font-size:16px;margin-top:6px}
+    .cal-day:hover{box-shadow:0 10px 20px rgba(0,0,0,0.06);cursor:pointer}
+
+    /* modal */
+    .overlay{position:fixed;inset:0;background:rgba(5,10,5,0.45);display:flex;align-items:center;justify-content:center;z-index:60}
+    .modal{width:520px;background:var(--card);padding:14px;border-radius:10px;box-shadow:0 16px 30px rgba(0,0,0,0.25)}
+    .modal h3{margin:0 0 8px 0}
+    .row{display:flex;gap:8px}
+    .input, textarea, select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-size:14px}
+    textarea{min-height:70px;resize:vertical}
+    .btn{padding:8px 12px;border-radius:8px;border:none;background:var(--dark-green);color:var(--text-color);cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--deep-charcoal);border:1px solid rgba(0,0,0,0.06)}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* habit + tasks area */
+    .panel{padding:12px;border-radius:10px}
+
+    @media (max-width:1050px){
+      .wrap{grid-template-columns:1fr; padding:8px}
+      aside.left, aside.right{order:unset}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo-bubble">MB</div>
+    <div>
+      <div class="title">MindBloom Path</div>
+      <div class="muted">Daily moods · tasks · meditation · motivation</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- left -->
+    <aside class="left">
+      <div class="card">
+        <strong>Planner</strong>
+        <ul class="nav-list" style="margin-top:10px">
+          <li>Daily</li>
+          <li>Weekly</li>
+          <li>Monthly</li>
+        </ul>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="card">
+        <strong>Quick mood legend</strong>
+        <div style="margin-top:10px" class="muted">😊 Happy • 😌 Calm • 😐 Okay • 😕 Low • 😢 Sad</div>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <main>
+      <div class="card calendar">
+        <div class="cal-header">
+          <div>
+            <button id="prev" class="btn ghost">‹ Prev</button>
+            <button id="next" class="btn ghost">Next ›</button>
+          </div>
+          <div style="font-weight:700" id="monthLabel"></div>
+          <div class="muted">Click any date to add / edit</div>
+        </div>
+
+        <div class="cal-grid" id="calendarGrid">
+          <!-- days render here -->
+        </div>
+      </div>
+
+      <!-- below: quick today summary -->
+      <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="panel card">
+          <strong>Today quick entry</strong>
+          <div style="margin-top:8px" class="muted">Tap a calendar day to open full editor. Or use quick form below.</div>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <select id="quickMood" class="input" style="max-width:160px">
+              <option value="">— Mood —</option>
+              <option value="😊">😊 Happy</option>
+              <option value="😌">😌 Calm</option>
+              <option value="😐">😐 Okay</option>
+              <option value="😕">😕 Low</option>
+              <option value="😢">😢 Sad</option>
+            </select>
+            <input id="quickMedit" type="time" class="input" style="max-width:140px">
+            <button id="quickSave" class="btn">Save Today</button>
+          </div>
+        </div>
+
+        <div class="panel card">
+          <strong>Search / view</strong>
+          <div style="margin-top:8px">
+            <input id="searchDate" type="date" class="input">
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="openDate" class="btn ghost">Open</button>
+              <button id="clearAll" class="btn ghost" title="Clear all saved local data">Clear all</button>
+            </div>
+            <div id="searchResult" style="margin-top:8px" class="muted"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- right -->
+    <aside class="right">
+      <div class="card">
+        <strong>Motivational words</strong>
+        <div style="margin-top:8px">
+          <div class="muted">Add short lines you can pick in modal as quick inspiration.</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <input id="quickMotivation" class="input" placeholder="Write a short line">
+            <button id="addMotivation" class="btn">Add</button>
+          </div>
+          <div id="motList" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="card">
+        <strong>Today tasks (sample)</strong>
+        <div style="margin-top:8px" class="muted">Use the calendar editor to save specific tasks for a date.</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Modal (hidden) -->
+  <div id="overlay" class="overlay" style="display:none">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="modalTitle">Add entry</h3>
+        <button id="closeModal" class="btn ghost">Close</button>
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="muted">Date</label>
+        <input id="entryDate" class="input" readonly>
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="muted">Mood</label>
+        <select id="entryMood" class="input">
+          <option value="">— select mood —</option>
+          <option value="😊">😊 Happy</option>
+          <option value="😌">😌 Calm</option>
+          <option value="😐">😐 Okay</option>
+          <option value="😕">😕 Low</option>
+          <option value="😢">😢 Sad</option>
+        </select>
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="muted">Meditation time</label>
+        <input id="entryMedit" type="time" class="input">
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="muted">Motivation (or pick one)</label>
+        <div style="display:flex;gap:8px;margin-bottom:6px">
+          <select id="motPick" class="input" style="max-width:260px">
+            <option value="">— choose saved —</option>
+          </select>
+          <button id="insertMot" class="btn ghost">Insert</button>
+        </div>
+        <textarea id="entryMot" placeholder="Write a motivating line..." class="input"></textarea>
+      </div>
+
+      <div style="margin-top:8px">
+        <label class="muted">Tasks (one per line)</label>
+        <textarea id="entryTasks" class="input" placeholder="e.g. Study math chapter 4&#10;Finish lab report"></textarea>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="deleteEntry" class="btn ghost" style="background:#fff;color:#b00;border:1px solid rgba(180,0,0,0.08)">Delete</button>
+        <button id="saveEntry" class="btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // --- helpers ---
+  const KEY = 'mindbloom.entries.v1';
+  const MOT_KEY = 'mindbloom.motiv.v1';
+
+  function loadEntries(){ return JSON.parse(localStorage.getItem(KEY) || '{}'); }
+  function saveEntries(obj){ localStorage.setItem(KEY, JSON.stringify(obj)); }
+
+  function loadMots(){ return JSON.parse(localStorage.getItem(MOT_KEY) || '[]'); }
+  function saveMots(arr){ localStorage.setItem(MOT_KEY, JSON.stringify(arr)); }
+
+  // --- calendar render ---
+  const grid = document.getElementById('calendarGrid');
+  const monthLabel = document.getElementById('monthLabel');
+  let cur = new Date();
+  cur.setDate(1);
+
+  function renderMonth(date){
+    grid.innerHTML = '';
+    monthLabel.textContent = date.toLocaleString('default',{month:'long', year:'numeric'});
+
+    // weekday headers
+    const week = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    week.forEach(w=>{
+      const el = document.createElement('div');
+      el.className = 'cal-day';
+      el.style.minHeight = '36px';
+      el.style.display='flex';
+      el.style.alignItems='center';
+      el.style.justifyContent='center';
+      el.style.fontWeight='700';
+      el.textContent = w;
+      grid.appendChild(el);
+    });
+
+    const year = date.getFullYear(), month = date.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month+1, 0).getDate();
+
+    // empty boxes before month
+    for(let i=0;i<firstDay;i++){
+      const em = document.createElement('div'); em.className='cal-day'; em.style.background='transparent'; em.style.border='1px dashed rgba(0,0,0,0.03)';
+      grid.appendChild(em);
+    }
+
+    const entries = loadEntries();
+
+    for(let d=1; d<=daysInMonth; d++){
+      const cell = document.createElement('div');
+      cell.className = 'cal-day';
+      const iso = new Date(year, month, d).toISOString().slice(0,10);
+
+      const dateEl = document.createElement('div');
+      dateEl.className='date';
+      dateEl.textContent = d;
+      cell.appendChild(dateEl);
+
+      // if entry exists, show mood and small badges
+      if(entries[iso]){
+        const e = entries[iso];
+        if(e.mood){ const m = document.createElement('div'); m.className='mood'; m.textContent = e.mood; cell.appendChild(m); }
+        const line = document.createElement('div'); line.style.marginTop='6px';
+        if(e.meditation){ const b=document.createElement('span'); b.className='badge small'; b.textContent='🧘 '+e.meditation; line.appendChild(b); }
+        if(e.tasks && e.tasks.trim()){ const tasks = e.tasks.split('\\n'); const tcount = tasks.filter(t=>t.trim()).length; const b=document.createElement('span'); b.className='badge small'; b.textContent='✅ '+tcount+' task'; line.appendChild(b); }
+        if(e.motivation){ const b=document.createElement('span'); b.className='badge small'; b.textContent='“'+ (e.motivation.length>28? e.motivation.slice(0,25)+'...': e.motivation) +'”'; line.appendChild(b); }
+        cell.appendChild(line);
+      }
+
+      // click opens modal to edit
+      cell.addEventListener('click', ()=> openEditor(iso));
+      grid.appendChild(cell);
+    }
+  }
+
+  document.getElementById('prev').onclick = ()=> { cur = new Date(cur.getFullYear(), cur.getMonth()-1,1); renderMonth(cur); }
+  document.getElementById('next').onclick = ()=> { cur = new Date(cur.getFullYear(), cur.getMonth()+1,1); renderMonth(cur); }
+
+  // --- modal handling ---
+  const overlay = document.getElementById('overlay');
+  const entryDate = document.getElementById('entryDate');
+  const entryMood = document.getElementById('entryMood');
+  const entryMedit = document.getElementById('entryMedit');
+  const entryMot = document.getElementById('entryMot');
+  const entryTasks = document.getElementById('entryTasks');
+  const saveEntryBtn = document.getElementById('saveEntry');
+  const deleteBtn = document.getElementById('deleteEntry');
+  const closeModal = document.getElementById('closeModal');
+  const motPick = document.getElementById('motPick');
+  const motList = document.getElementById('motList');
+  const insertMot = document.getElementById('insertMot');
+
+  function populateMotPick(){
+    const arr = loadMots();
+    motPick.innerHTML = '<option value="">— choose saved —</option>';
+    motList.innerHTML = '';
+    arr.forEach((m,i)=>{
+      const opt = document.createElement('option'); opt.value = m; opt.textContent = m; motPick.appendChild(opt);
+      const div = document.createElement('div'); div.style.display='flex'; div.style.justifyContent='space-between'; div.style.alignItems='center';
+      div.innerHTML = '<div style="font-size:14px">'+m+'</div>';
+      const btn = document.createElement('button'); btn.className='btn ghost'; btn.textContent='Use'; btn.onclick = ()=> { entryMot.value = m; };
+      const del = document.createElement('button'); del.className='btn ghost'; del.textContent='X'; del.style.background='transparent'; del.style.color='#900';
+      del.onclick = ()=>{
+        arr.splice(i,1); saveMots(arr); populateMotPick();
+      };
+      div.appendChild(btn); div.appendChild(del); motList.appendChild(div);
+    });
+  }
+
+  insertMot.addEventListener('click', ()=>{
+    if(motPick.value) entryMot.value = motPick.value;
+  });
+
+  document.getElementById('addMotivation').addEventListener('click', ()=>{
+    const v = document.getElementById('quickMotivation').value.trim();
+    if(!v) return alert('Write something first');
+    const arr = loadMots(); arr.unshift(v); saveMots(arr); document.getElementById('quickMotivation').value=''; populateMotPick();
+  });
+
+  function openEditor(iso){
+    // load existing
+    const ent = loadEntries()[iso] || {mood:'', meditation:'', motivation:'', tasks:''};
+    entryDate.value = iso;
+    entryMood.value = ent.mood || '';
+    entryMedit.value = ent.meditation || '';
+    entryMot.value = ent.motivation || '';
+    entryTasks.value = ent.tasks || '';
+    overlay.style.display = 'flex';
+    populateMotPick();
+  }
+
+  closeModal.onclick = ()=> overlay.style.display='none';
+
+  saveEntryBtn.onclick = ()=>{
+    const iso = entryDate.value;
+    const obj = loadEntries();
+    obj[iso] = {
+      mood: entryMood.value || '',
+      meditation: entryMedit.value || '',
+      motivation: entryMot.value || '',
+      tasks: entryTasks.value || ''
+    };
+    saveEntries(obj);
+    overlay.style.display='none';
+    renderMonth(cur);
+  };
+
+  deleteBtn.onclick = ()=>{
+    if(!confirm('Delete this entry?')) return;
+    const iso = entryDate.value;
+    const obj = loadEntries();
+    delete obj[iso];
+    saveEntries(obj);
+    overlay.style.display='none';
+    renderMonth(cur);
+  };
+
+  // quick today save
+  document.getElementById('quickSave').onclick = ()=>{
+    const m = document.getElementById('quickMood').value;
+    const t = document.getElementById('quickMedit').value;
+    const iso = new Date().toISOString().slice(0,10);
+    const obj = loadEntries();
+    obj[iso] = obj[iso] || {mood:'',meditation:'',motivation:'',tasks:''};
+    if(m) obj[iso].mood = m;
+    if(t) obj[iso].meditation = t;
+    saveEntries(obj);
+    renderMonth(cur);
+    alert('Saved for today ✔');
+  };
+
+  // search open
+  document.getElementById('openDate').onclick = ()=>{
+    const d = document.getElementById('searchDate').value;
+    if(!d) { document.getElementById('searchResult').textContent = 'Choose a date first'; return; }
+    openEditor(d);
+  };
+
+  // clear all
+  document.getElementById('clearAll').onclick = ()=>{
+    if(confirm('Remove all saved entries and motivations?')){ localStorage.removeItem(KEY); localStorage.removeItem(MOT_KEY); renderMonth(cur); populateMotPick(); alert('Cleared'); }
+  };
+
+  // allow saving motivational quick list via Enter
+  document.getElementById('quickMotivation').addEventListener('keydown', (e)=> { if(e.key==='Enter'){ e.preventDefault(); document.getElementById('addMotivation').click(); } });
+
+  // fill motiv pick initially
+  populateMotPick();
+
+  // load any saved quick motivations for demo (optional)
+  if(loadMots().length===0){
+    saveMots(['Be your own role model','Progress over perfection','Small steps every day']);
+    populateMotPick();
+  }
+
+  // initialize month
+  renderMonth(cur);
+</script>
+
+</body>
+</html>

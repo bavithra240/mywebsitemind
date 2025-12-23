@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Positive Inspiration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #e5efe9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main card */
+.wrapper {
+    width: 90%;
+    max-width: 1000px;
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.wrapper:hover {
+    transform: translateY(-5px);
+}
+
+/* Left image */
+.left {
+    width: 40%;
+    background: url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80") center/cover no-repeat;
+    position: relative;
+    transition: background-image 1s ease-in-out;
+}
+
+.left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    transition: background-color 0.5s ease;
+}
+
+/* Right content */
+.right {
+    width: 60%;
+    padding: 50px;
+    position: relative;
+}
+
+.tag {
+    color: #244700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #244700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.quote {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #444;
+    font-style: italic;
+    border-left: 3px solid #244700;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+.story {
+    margin-top: 20px;
+    line-height: 1.8;
+    color: #555;
+    font-size: 15px;
+}
+
+/* Highlight box */
+.highlight {
+    margin-top: 25px;
+    padding: 18px;
+    background: #eaf7f2;
+    border-radius: 10px;
+    border-left: 5px solid #2d7a66;
+    font-size: 15px;
+    color: #244700;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.highlight:hover {
+    background: #dbf2ea;
+    transform: scale(1.01);
+}
+
+/* Author */
+.author {
+    margin-top: 30px;
+    font-weight: 600;
+    color: #222;
+    display: flex;
+    align-items: center;
+}
+
+.role {
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* Navigation button */
+.next-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 50px;
+    background: #244700;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(45, 122, 102, 0.2);
+}
+
+.next-btn:hover {
+    background: #244700;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(45, 122, 102, 0.3);
+}
+
+.next-btn:active {
+    transform: translateY(0);
+}
+
+.next-btn i {
+    transition: transform 0.3s ease;
+}
+
+.next-btn:hover i {
+    transform: translateX(3px);
+}
+
+/* Thought counter */
+.counter {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    font-size: 14px;
+    color: #777;
+    font-weight: 500;
+}
+
+/* Animation for content change */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    
+    .left {
+        width: 100%;
+        height: 250px;
+    }
+    
+    .right {
+        width: 100%;
+        padding: 30px;
+    }
+    
+    .title {
+        font-size: 28px;
+    }
+    
+    .quote {
+        font-size: 18px;
+    }
+    
+    .next-btn {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: 30px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .counter {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+}
+
+/* Progress indicator */
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    margin-top: 20px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #2d7a66;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Color themes for different thoughts */
+.theme-1 .highlight {
+    background: #eaf7f2;
+    border-left-color: #2d7a66;
+}
+
+.theme-2 .highlight {
+    background: #f0e8ff;
+    border-left-color: #7b68ee;
+}
+
+.theme-3 .highlight {
+    background: #fff0f5;
+    border-left-color: #ff69b4;
+}
+
+.theme-4 .highlight {
+    background: #fff8e1;
+    border-left-color: #ffa500;
+}
+
+.theme-5 .highlight {
+    background: #e6f7ff;
+    border-left-color: #1e90ff;
+}
+
+.theme-1 .tag, .theme-1 .next-btn {
+    background-color: #2d7a66;
+}
+
+.theme-2 .tag, .theme-2 .next-btn {
+    background-color: #7b68ee;
+}
+
+.theme-3 .tag, .theme-3 .next-btn {
+    background-color: #ff69b4;
+}
+
+.theme-4 .tag, .theme-4 .next-btn {
+    background-color: #ffa500;
+}
+
+.theme-5 .tag, .theme-5 .next-btn {
+    background-color: #1e90ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper theme-1" id="cardWrapper">
+    <!-- LEFT IMAGE -->
+    <div class="left" id="leftImage"></div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="right">
+        <div class="counter" id="counter">1 / 5</div>
+        
+        <div class="tag" id="tag">DAILY POSITIVE THOUGHT</div>
+
+        <div class="title" id="title">
+            Think Good.  
+            Feel Good.  
+            Live Good.
+        </div>
+
+        <div class="quote" id="quote">
+            "Nallathu ninaithaal, nallathu nadakkum."
+        </div>
+
+        <div class="story" id="story">
+            Many people believe happiness comes after success.  
+            But in reality, <strong>positive thinking itself creates success</strong>.
+            <br><br>
+            When you wake up and choose calm over fear,  
+            gratitude over complaint,  
+            and hope over doubt —  
+            your mind slowly starts attracting better outcomes.
+            <br><br>
+            Life will still have problems.  
+            But a positive mind sees solutions instead of suffering.
+        </div>
+
+        <div class="highlight" id="highlight">
+            🌱 Today's reminder:  
+            Your thoughts are seeds.  
+            Whatever you plant repeatedly, grows in your life.
+        </div>
+
+        <div class="author" id="author">– Mind Wellness Guide</div>
+        <div class="role" id="role">Daily Inspiration Speaker</div>
+        
+        <!-- Progress bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <!-- Next button -->
+        <button class="next-btn" id="nextBtn">
+            Next Positive Thought <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+// Positive thoughts data
+const positiveThoughts = [
+    {
+        tag: "DAILY POSITIVE THOUGHT",
+        title: "Think Good. Feel Good. Live Good.",
+        quote: "Nallathu ninaithaal, nallathu nadakkum.",
+        story: "Many people believe happiness comes after success. But in reality, <strong>positive thinking itself creates success</strong>.<br><br>When you wake up and choose calm over fear, gratitude over complaint, and hope over doubt — your mind slowly starts attracting better outcomes.<br><br>Life will still have problems. But a positive mind sees solutions instead of suffering.",
+        highlight: "🌱 Today's reminder: Your thoughts are seeds. Whatever you plant repeatedly, grows in your life.",
+        author: "– Mind Wellness Guide",
+        role: "Daily Inspiration Speaker",
+        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+        theme: "theme-1"
+    },
+    {
+        tag: "MINDFULNESS MOMENT",
+        title: "Be Present. Be Peaceful. Be You.",
+        quote: "The present moment is the only moment where life exists.",
+        story: "In our rush to achieve and acquire, we often forget to simply <strong>be</strong>. Mindfulness isn't about emptying your mind, but about filling it with awareness.<br><br>When you practice being present, you give yourself the gift of clarity. The noise of past regrets and future anxieties fades away, leaving only the beauty of now.<br><br>Try this: For the next 60 seconds, notice your breath without trying to change it.",
+        highlight: "✨ Practice: Take three conscious breaths right now. Inhale peace, exhale tension.",
+        author: "– Mindfulness Mentor",
+        role: "Meditation Guide",
+        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+        theme: "theme-2"
+    },
+    {
+        tag: "GRATITUDE ATTITUDE",
+        title: "Thank Often. Appreciate Always. Love Deeply.",
+        quote: "Gratitude turns what we have into enough, and more.",
+        story: "Gratitude isn't just saying thank you—it's a <strong>way of seeing</strong> the world. When you consciously look for things to appreciate, your brain starts finding more of them.<br><br>Scientific research shows that practicing gratitude daily can increase happiness by up to 25%. It rewires your brain to focus on abundance rather than lack.<br><br>Start a gratitude journal today. Write three things you're thankful for every morning.",
+        highlight: "📖 Journal prompt: What's one small blessing you usually overlook?",
+        author: "– Gratitude Guru",
+        role: "Positive Psychology Coach",
+        image: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+        theme: "theme-3"
+    },
+    {
+        tag: "SELF-CARE ESSENTIAL",
+        title: "Rest Well. Nourish Deeply. Shine Brightly.",
+        quote: "You can't pour from an empty cup. Fill yours first.",
+        story: "Self-care isn't selfish—it's essential. Just as plants need water and sunlight to grow, you need proper rest, nourishment, and kindness to thrive.<br><br>Burnout happens when you give more energy than you replenish. The most productive people aren't those who never rest, but those who <strong>rest strategically</strong>.<br><br>Today, ask yourself: What's one way I can honor my body's needs?",
+        highlight: "💖 Today's assignment: Do one kind thing for your future self.",
+        author: "– Self-Care Advocate",
+        role: "Wellness Consultant",
+        image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+        theme: "theme-4"
+    },
+    {
+        tag: "RESILIENCE BUILDING",
+        title: "Fall Forward. Learn Always. Rise Stronger.",
+        quote: "The strongest trees grow in windy places.",
+        story: "Resilience isn't about avoiding storms, but about <strong>learning to dance in the rain</strong>. Every challenge you face contains a lesson that makes you wiser and stronger.<br><br>When you reframe obstacles as opportunities for growth, you transform your relationship with difficulty. The most beautiful pearls come from irritated oysters.<br><br>Remember: Your current struggle is developing strengths you'll need for your next victory.",
+        highlight: "⚡ Affirmation: I am stronger than my challenges, wiser than my doubts.",
+        author: "– Resilience Coach",
+        role: "Personal Development Trainer",
+        image: "https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+        theme: "theme-5"
+    }
+];
+
+// DOM elements
+const leftImage = document.getElementById('leftImage');
+const tag = document.getElementById('tag');
+const title = document.getElementById('title');
+const quote = document.getElementById('quote');
+const story = document.getElementById('story');
+const highlight = document.getElementById('highlight');
+const author = document.getElementById('author');
+const role = document.getElementById('role');
+const nextBtn = document.getElementById('nextBtn');
+const counter = document.getElementById('counter');
+const progressBar = document.getElementById('progressBar');
+const cardWrapper = document.getElementById('cardWrapper');
+
+// Current thought index
+let currentIndex = 0;
+
+// Function to update the thought
+function updateThought(index) {
+    const thought = positiveThoughts[index];
+    
+    // Add fade animation
+    const elements = [tag, title, quote, story, highlight, author, role];
+    elements.forEach(el => {
+        el.classList.remove('fade-in');
+        void el.offsetWidth; // Trigger reflow to restart animation
+        el.classList.add('fade-in');
+    });
+    
+    // Update content
+    leftImage.style.backgroundImage = `url('${thought.image}')`;
+    tag.textContent = thought.tag;
+    title.textContent = thought.title;
+    quote.textContent = `"${thought.quote}"`;
+    story.innerHTML = thought.story;
+    highlight.textContent = thought.highlight;
+    author.textContent = thought.author;
+    role.textContent = thought.role;
+    
+    // Update counter
+    counter.textContent = `${index + 1} / ${positiveThoughts.length}`;
+    
+    // Update progress bar
+    progressBar.style.width = `${((index + 1) / positiveThoughts.length) * 100}%`;
+    
+    // Update theme
+    cardWrapper.className = `wrapper ${thought.theme}`;
+    
+    // Update button text for last thought
+    if (index === positiveThoughts.length - 1) {
+        nextBtn.innerHTML = 'Start Over <i class="fas fa-redo"></i>';
+    } else {
+        nextBtn.innerHTML = 'Next Positive Thought <i class="fas fa-arrow-right"></i>';
+    }
+}
+
+// Function to go to next thought
+function nextThought() {
+    currentIndex = (currentIndex + 1) % positiveThoughts.length;
+    updateThought(currentIndex);
+}
+
+// Add click event to next button
+nextBtn.addEventListener('click', nextThought);
+
+// Add keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextThought();
+    }
+});
+
+// Auto-advance every 30 seconds (optional)
+let autoAdvance = setInterval(nextThought, 30000);
+
+// Pause auto-advance on hover
+cardWrapper.addEventListener('mouseenter', () => {
+    clearInterval(autoAdvance);
+});
+
+// Resume auto-advance when mouse leaves
+cardWrapper.addEventListener('mouseleave', () => {
+    autoAdvance = setInterval(nextThought, 30000);
+});
+
+// Initialize with first thought
+updateThought(currentIndex);
+
+// Add touch swipe support for mobile
+let touchStartX = 0;
+let touchEndX = 0;
+
+cardWrapper.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+});
+
+cardWrapper.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+});
+
+function handleSwipe() {
+    const swipeThreshold = 50;
+    
+    if (touchStartX - touchEndX > swipeThreshold) {
+        // Swipe left - next thought
+        nextThought();
+    }
+    
+    if (touchEndX - touchStartX > swipeThreshold) {
+        // Swipe right - previous thought
+        currentIndex = (currentIndex - 1 + positiveThoughts.length) % positiveThoughts.length;
+        updateThought(currentIndex);
+    }
+}
+</script>
+</body>
+</html>

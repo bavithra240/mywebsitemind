@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Depression Recovery Stories - Hope & Healing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2c4f09 0%,#a5db70 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #244700 0%, #5a991b 100%);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+      box-shadow: 0 4px 12px rgba(11, 167, 66, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 1px 1px 3px rgba(2, 178, 5, 0.2);
+    }
+    
+    .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    /* Navigation */
+    .main-nav {
+      background: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin-left: 2rem;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: #244700;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: #57cc99;
+    }
+    
+    /* Section Title */
+    .section-title {
+      color:#244700;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      border-bottom: 3px solid #57cc99;
+      padding-bottom: 0.5rem;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    /* Search Bar */
+    .search-container {
+      margin: 2rem auto;
+      max-width: 600px;
+    }
+    
+    .search-box {
+      display: flex;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    
+    .search-box input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+    }
+    
+    .search-box button {
+      background: #15a91f;
+      color: white;
+      border: none;
+      padding: 0 1.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-box button:hover {
+      background: #025d11;
+    }
+    
+    /* Filter Buttons */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .filter-btn {
+      background: white;
+      border: 2px solid #e0e0e0;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: #244700;
+      color: white;
+      border-color: #5bb006;
+    }
+    
+    /* Story Cards */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .story-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    
+    .card-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .card-content {
+      padding: 1.5rem;
+    }
+    
+    .card-title {
+      font-size: 1.3rem;
+      color: #244700 ;
+      margin-bottom: 0.8rem;
+    }
+    
+    .card-excerpt {
+      color: #666;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #888;
+      font-size: 0.9rem;
+    }
+    
+    /* Progress Tracker */
+    .progress-container {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 3rem auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      max-width: 800px;
+    }
+    
+    .progress-title {
+      text-align: center;
+      color: #148820;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+    
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 2rem 0;
+    }
+    
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #e0e0e0;
+      z-index: 1;
+    }
+    
+    .progress-bar {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      height: 4px;
+      background: #0e8606;
+      z-index: 2;
+      transition: width 0.5s;
+    }
+    
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+    }
+    
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s;
+    }
+    
+    .step.active .step-circle {
+      border-color: #57cc67;
+      background: #08cf19;
+      color: white;
+    }
+    
+    .step.completed .step-circle {
+      border-color: #57cc99;
+      background: #57cc99;
+      color: white;
+    }
+    
+    .step-label {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #888;
+    }
+    
+    .step.active .step-label {
+      color: #18b428;
+      font-weight: 500;
+    }
+    
+    /* Resource Section */
+    .resources-section {
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      margin: 3rem auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .resource-card {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #05ce19;
+      transition: transform 0.3s;
+    }
+    
+    .resource-card:hover {
+      transform: translateY(-3px);
+    }
+    
+    .resource-card h3 {
+      color: #227a1a;
+      margin-bottom: 0.8rem;
+    }
+    
+    /* Community Section */
+    .community-section {
+      background: linear-gradient(135deg, #1bcf4e 0%, #2d9f46 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 15px;
+      margin: 3rem auto;
+      text-align: center;
+    }
+    
+    .community-stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    
+    .stat {
+      margin: 1rem;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: #57cc99;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 1rem;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    
+    .cta-button:hover {
+      background: #45b884;
+    }
+    
+    /* Crisis Help Section */
+    .crisis-help {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .crisis-help h3 {
+      color: #856404;
+      margin-bottom: 1rem;
+    }
+    
+    .helpline {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      display: inline-block;
+      font-weight: bold;
+      color: #1a5f7a;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      background: #1a5f7a;
+      color: white;
+      margin-top: 3rem;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    
+    .footer-links a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+    
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .nav-container {
+        flex-direction: column;
+      }
+      
+      .nav-links {
+        margin-top: 1rem;
+      }
+      
+      .nav-links li {
+        margin: 0 0.5rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .section-title {
+        font-size: 1.7rem;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .stories-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+      
+      .progress-steps {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+      
+      .progress-steps::before {
+        display: none;
+      }
+      
+      .progress-bar {
+        display: none;
+      }
+      
+      .step {
+        flex-direction: row;
+        gap: 1rem;
+      }
+      
+      .step-circle {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Depression Recovery Stories</h1>
+      <p class="subtitle">Real journeys from darkness to light - Stories of hope, healing and renewal</p>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="logo">
+        <h2 style="color: #1a5f7a;">HopePath</h2>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#progress">Recovery Path</a></li>
+        <li><a href="#help">Get Help</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Crisis Help Section -->
+    <div class="crisis-help">
+      <h3>Need Immediate Help?</h3>
+      <p>If you're in crisis or having thoughts of self-harm, please reach out now:</p>
+      <div class="helpline">National Crisis Helpline: 1-800-273-8255</div>
+      <div class="helpline">Crisis Text Line: Text HOME to 741741</div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" placeholder="Search recovery stories by keyword...">
+        <button>Search</button>
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+      <button class="filter-btn active">All Stories</button>
+      <button class="filter-btn">Teens & Young Adults</button>
+      <button class="filter-btn">Working Professionals</button>
+      <button class="filter-btn">Parents & Caregivers</button>
+      <button class="filter-btn">Long-term Recovery</button>
+    </div>
+
+    <!-- Stories Grid -->
+    <section id="stories">
+      <h2 class="section-title">Recovery Stories</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="card-content">
+            <h3 class="card-title">Anjali's Journey from Depression to Purpose</h3>
+            <p class="card-excerpt">After hitting rock bottom in college, Anjali found her way back through therapy and now helps others as a peer support specialist.</p>
+            <div class="card-meta">
+              <span>Recovery: 4 years</span>
+              <span>Read Time: 5 min</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="story-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="card-content">
+            <h3 class="card-title">Rahul's Return from the Abyss</h3>
+            <p class="card-excerpt">A successful professional who seemed to have it all, Rahul shares how he overcame severe depression and reclaimed his life.</p>
+            <div class="card-meta">
+              <span>Recovery: 3 years</span>
+              <span>Read Time: 7 min</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="story-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="card-content">
+            <h3 class="card-title">Priya's Path Through Postpartum Depression</h3>
+            <p class="card-excerpt">After the birth of her child, Priya faced unexpected darkness. Her story of finding light in motherhood.</p>
+            <div class="card-meta">
+              <span>Recovery: 2 years</span>
+              <span>Read Time: 6 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recovery Progress Tracker -->
+    <section id="progress">
+      <div class="progress-container">
+        <h2 class="progress-title">Recovery Journey Path</h2>
+        <p style="text-align: center; margin-bottom: 1.5rem;">Track your progress through these common stages of recovery</p>
+        
+        <div class="progress-steps">
+          <div class="progress-bar" style="width: 40%;"></div>
+          
+          <div class="step completed">
+            <div class="step-circle">1</div>
+            <div class="step-label">Acknowledgment</div>
+          </div>
+          
+          <div class="step completed">
+            <div class="step-circle">2</div>
+            <div class="step-label">Seeking Help</div>
+          </div>
+          
+          <div class="step active">
+            <div class="step-circle">3</div>
+            <div class="step-label">Treatment</div>
+          </div>
+          
+          <div class="step">
+            <div class="step-circle">4</div>
+            <div class="step-label">Building Skills</div>
+          </div>
+          
+          <div class="step">
+            <div class="step-circle">5</div>
+            <div class="step-label">Maintenance</div>
+          </div>
+        </div>
+        
+        <div style="text-align: center;">
+          <button class="cta-button">Start Tracking Your Journey</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+      <div class="resources-section">
+        <h2 class="section-title">Helpful Resources</h2>
+        <div class="resources-grid">
+          <div class="resource-card">
+            <h3>Therapy Options</h3>
+            <p>Learn about different therapeutic approaches for depression and how to find the right therapist.</p>
+          </div>
+          
+          <div class="resource-card">
+            <h3>Self-Care Toolkit</h3>
+            <p>Practical exercises, meditation guides, and daily practices to support your mental health.</p>
+          </div>
+          
+          <div class="resource-card">
+            <h3>Medication Guide</h3>
+            <p>Information about antidepressant medications, their effects, and what to discuss with your doctor.</p>
+          </div>
+          
+          <div class="resource-card">
+            <h3>Support Groups</h3>
+            <p>Find in-person and online support groups where you can connect with others on similar journeys.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community">
+      <div class="community-section">
+        <h2 class="section-title">Join Our Community</h2>
+        <p>Connect with others who understand what you're going through</p>
+        
+        <div class="community-stats">
+          <div class="stat">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">Members</div>
+          </div>
+          
+          <div class="stat">
+            <div class="stat-number">1,200+</div>
+            <div class="stat-label">Recovery Stories</div>
+          </div>
+          
+          <div class="stat">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support Chat</div>
+          </div>
+        </div>
+        
+        <button class="cta-button">Join Community Forum</button>
+      </div>
+    </section>
+
+    <!-- Get Help Section -->
+    <section id="help">
+      <div class="resources-section">
+        <h2 class="section-title">Get Professional Help</h2>
+        <div class="resources-grid">
+          <div class="resource-card">
+            <h3>Find a Therapist</h3>
+            <p>Search our directory of mental health professionals specializing in depression treatment.</p>
+          </div>
+          
+          <div class="resource-card">
+            <h3>Crisis Resources</h3>
+            <p>Immediate help for when you're in crisis or having thoughts of self-harm.</p>
+          </div>
+          
+          <div class="resource-card">
+            <h3>Online Counseling</h3>
+            <p>Access therapy from the comfort of your home through secure video sessions.</p>
+          </div>
+          
+          <div class="resource-card">
+            <h3>Financial Assistance</h3>
+            <p>Resources for those who need help affording mental health treatment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>"The sun will rise, and we will try again."</p>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+      <a href="#">Contribute Your Story</a>
+    </div>
+    <p>© 2025 HopePath - Depression Recovery Stories</p>
+  </footer>
+
+  <script>
+    // Filter functionality
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        this.classList.add('active');
+        
+        // In a real implementation, this would filter the stories
+        console.log('Filtering stories by: ' + this.textContent);
+      });
+    });
+    
+    // Story card click functionality
+    document.querySelectorAll('.story-card').forEach(card => {
+      card.addEventListener('click', function() {
+        // In a real implementation, this would navigate to the full story
+        alert('This would open the full story page');
+      });
+    });
+    
+    // Search functionality
+    document.querySelector('.search-box button').addEventListener('click', function() {
+      const searchTerm = document.querySelector('.search-box input').value;
+      if (searchTerm) {
+        // In a real implementation, this would search through stories
+        alert('Searching for: ' + searchTerm);
+      }
+    });
+    
+    // Progress tracker interaction
+    document.querySelector('.progress-container .cta-button').addEventListener('click', function() {
+      alert('This would open a personalized recovery tracking dashboard');
+    });
+
+    // Community button interaction
+    document.querySelector('.community-section .cta-button').addEventListener('click', function() {
+      alert('This would redirect to the community forum registration');
+    });
+  </script>
+</body>
+</html>

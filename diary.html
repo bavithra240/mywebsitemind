@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindBloomPath | Digital Diary & Mental Wellness</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Patrick+Hand&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --primary: #2d7a66;
+    --primary-light: #3e8f7a;
+    --secondary: #4a9c85;
+    --accent: #ff8e71;
+    --light-bg: #f8fbfa;
+    --dark-text: #2c3e50;
+    --light-text: #5d7285;
+    --card-bg: #ffffff;
+    --shadow: rgba(45, 122, 102, 0.1);
+    --shadow-hover: rgba(45, 122, 102, 0.2);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-text);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+body.dark-mode {
+    --light-bg: #1a2a32;
+    --dark-text: #e0f2f1;
+    --light-text: #a0c0b8;
+    --card-bg: #243b47;
+    --shadow: rgba(0, 0, 0, 0.2);
+    --shadow-hover: rgba(0, 0, 0, 0.3);
+}
+
+/* Navigation */
+nav {
+    background: var(--primary);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 24px;
+    color: #fff;
+}
+
+.logo h2 {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 25px;
+    transition: var(--transition);
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    width: 50px;
+    height: 26px;
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+}
+
+.theme-toggle i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.sun-icon {
+    left: 8px;
+}
+
+.moon-icon {
+    right: 8px;
+    opacity: 0.7;
+}
+
+body.dark-mode .sun-icon {
+    opacity: 0.7;
+}
+
+body.dark-mode .moon-icon {
+    opacity: 1;
+}
+
+.toggle-circle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: var(--transition);
+}
+
+body.dark-mode .toggle-circle {
+    left: 27px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 70px 20px 50px;
+    background: linear-gradient(135deg, rgba(45, 122, 102, 0.1) 0%, rgba(74, 156, 133, 0.05) 100%);
+}
+
+.header h1 {
+    color: var(--primary);
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+}
+
+.header p {
+    color: var(--light-text);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cta-btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-size: 16px;
+}
+
+.cta-btn.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.cta-btn.primary:hover {
+    background: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px var(--shadow);
+}
+
+.cta-btn.secondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.cta-btn.secondary:hover {
+    background: var(--light-bg);
+    transform: translateY(-3px);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px auto;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 20px 30px;
+    background: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--shadow);
+    min-width: 150px;
+}
+
+.stat-box i {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.stat-box .number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+}
+
+.stat-box .label {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+/* Benefits */
+.benefits {
+    padding: 60px 8%;
+    background: var(--card-bg);
+}
+
+.benefits h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.benefit-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.benefit {
+    background: var(--light-bg);
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    transition: var(--transition);
+    border-left: 4px solid transparent;
+}
+
+.benefit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px var(--shadow-hover);
+    border-left: 4px solid var(--accent);
+}
+
+.benefit i {
+    font-size: 24px;
+    color: var(--primary);
+    margin-top: 3px;
+}
+
+.benefit h4 {
+    margin-bottom: 8px;
+    color: var(--dark-text);
+}
+
+.benefit p {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+/* Diary Section */
+.diary-section {
+    padding: 70px 8%;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+/* Diary Image */
+.diary-image {
+    flex: 1;
+    position: relative;
+}
+
+.diary-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--shadow);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 12px;
+    max-width: 80%;
+}
+
+body.dark-mode .image-overlay {
+    background: rgba(36, 59, 71, 0.9);
+}
+
+.image-overlay h4 {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.image-overlay p {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+/* Diary Writing */
+.diary-box {
+    flex: 1;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--shadow);
+}
+
+.diary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.diary-header h3 {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.mood-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.mood-btn {
+    background: var(--light-bg);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+body.dark-mode .mood-btn {
+    background: #2e4a57;
+}
+
+.mood-btn:hover {
+    transform: scale(1.1);
+}
+
+.mood-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.date-display {
+    color: var(--light-text);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Diary Textarea */
+.textarea-container {
+    position: relative;
+}
+
+textarea {
+    width: 100%;
+    height: 320px;
+    padding: 20px;
+    border: 2px solid #e0f2f1;
+    outline: none;
+    resize: none;
+    font-size: 18px;
+    line-height: 1.8;
+    font-family: 'Patrick Hand', cursive;
+    background: var(--light-bg);
+    color: var(--dark-text);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+body.dark-mode textarea {
+    border-color: #3a5361;
+}
+
+textarea:focus {
+    border-color: var(--primary);
+}
+
+.char-count {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    color: var(--light-text);
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+body.dark-mode .char-count {
+    background: rgba(36, 59, 71, 0.7);
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.save {
+    background: var(--primary);
+    color: #fff;
+}
+
+.save:hover {
+    background: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+.download {
+    background: var(--light-bg);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.download:hover {
+    background: rgba(45, 122, 102, 0.1);
+    transform: translateY(-3px);
+}
+
+.clear {
+    background: rgba(255, 142, 113, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.clear:hover {
+    background: rgba(255, 142, 113, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Previous Entries */
+.previous-entries {
+    padding: 60px 8%;
+    background: var(--light-bg);
+}
+
+.previous-entries h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.entries-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.entry-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--shadow);
+    transition: var(--transition);
+}
+
+.entry-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px var(--shadow-hover);
+}
+
+.entry-date {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.entry-mood {
+    font-size: 1.2rem;
+}
+
+.entry-preview {
+    color: var(--light-text);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.entry-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.entry-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    background: var(--light-bg);
+    color: var(--primary);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+body.dark-mode .entry-btn {
+    background: #2e4a57;
+}
+
+.entry-btn:hover {
+    background: rgba(45, 122, 102, 0.1);
+}
+
+/* Footer */
+footer {
+    margin-top: 60px;
+    background: var(--primary);
+    color: #fff;
+    padding: 60px 8% 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: #e0f2f1;
+}
+
+.footer-section p {
+    line-height: 1.8;
+    font-size: 15px;
+    color: #c8e6d9;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a8d5c5;
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.modal p {
+    color: var(--light-text);
+    margin-bottom: 25px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.confirm-btn {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.confirm-btn.yes {
+    background: var(--primary);
+    color: white;
+}
+
+.confirm-btn.yes:hover {
+    background: var(--primary-light);
+}
+
+.confirm-btn.no {
+    background: var(--light-bg);
+    color: var(--dark-text);
+    border: 2px solid #ddd;
+}
+
+.confirm-btn.no:hover {
+    background: #f0f0f0;
+}
+
+/* Mobile */
+@media (max-width: 992px) {
+    .diary-section {
+        flex-direction: column;
+    }
+    
+    nav ul {
+        display: none;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-btn {
+        width: 80%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .benefit-box, .entries-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
+    
+    button {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">
+        <i class="fas fa-seedling"></i>
+        <h2>MindBloomPath</h2>
+    </div>
+    
+    <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Diary</a></li>
+        <li><a href="#">Meditation</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Community</a></li>
+    </ul>
+    
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-sun sun-icon"></i>
+        <i class="fas fa-moon moon-icon"></i>
+        <span class="toggle-circle"></span>
+    </button>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Digital Diary for Mental Wellness</h1>
+    <p>Express your thoughts, track your emotions, and cultivate mindfulness through daily reflective writing. Your personal space for mental clarity and growth.</p>
+    
+    <div class="stats">
+        <div class="stat-box">
+            <i class="fas fa-brain"></i>
+            <span class="number" id="streakCount">0</span>
+            <span class="label">Day Streak</span>
+        </div>
+        <div class="stat-box">
+            <i class="fas fa-feather-alt"></i>
+            <span class="number" id="entryCount">0</span>
+            <span class="label">Total Entries</span>
+        </div>
+        <div class="stat-box">
+            <i class="fas fa-clock"></i>
+            <span class="number" id="avgTime">0</span>
+            <span class="label">Avg. Time</span>
+        </div>
+    </div>
+    
+    <div class="cta-buttons">
+        <button class="cta-btn primary" onclick="startWriting()">
+            <i class="fas fa-pen-fancy"></i> Start Writing
+        </button>
+        <button class="cta-btn secondary" onclick="showPreviousEntries()">
+            <i class="fas fa-history"></i> View History
+        </button>
+    </div>
+</div>
+
+<!-- BENEFITS -->
+<div class="benefits">
+    <h2>Why Journaling Matters</h2>
+    
+    <div class="benefit-box">
+        <div class="benefit">
+            <i class="fas fa-cloud-sun"></i>
+            <div>
+                <h4>Emotional Release</h4>
+                <p>Let go of pent-up emotions and reduce stress through expressive writing.</p>
+            </div>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-chart-line"></i>
+            <div>
+                <h4>Self-Discovery</h4>
+                <p>Gain insights into your thought patterns and personal growth over time.</p>
+            </div>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-heart"></i>
+            <div>
+                <h4>Mental Clarity</h4>
+                <p>Organize your thoughts and improve decision-making and focus.</p>
+            </div>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-moon"></i>
+            <div>
+                <h4>Better Sleep</h4>
+                <p>Clear your mind before bed to improve sleep quality and reduce anxiety.</p>
+            </div>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-bullseye"></i>
+            <div>
+                <h4>Goal Tracking</h4>
+                <p>Monitor progress toward personal goals and celebrate achievements.</p>
+            </div>
+        </div>
+        <div class="benefit">
+            <i class="fas fa-smile"></i>
+            <div>
+                <h4>Positive Mindset</h4>
+                <p>Cultivate gratitude and positive thinking through daily reflection.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DIARY -->
+<div class="diary-section">
+    <div class="diary-image">
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Journal Writing">
+        <div class="image-overlay">
+            <h4>Your Safe Space</h4>
+            <p>Write freely without judgment. This is your personal sanctuary for thoughts and emotions.</p>
+        </div>
+    </div>
+
+    <div class="diary-box">
+        <div class="diary-header">
+            <h3>Today's Reflection</h3>
+            <div class="mood-selector">
+                <button class="mood-btn" data-mood="😊" onclick="setMood('😊')">😊</button>
+                <button class="mood-btn" data-mood="😌" onclick="setMood('😌')">😌</button>
+                <button class="mood-btn" data-mood="😐" onclick="setMood('😐')">😐</button>
+                <button class="mood-btn" data-mood="😔" onclick="setMood('😔')">😔</button>
+                <button class="mood-btn" data-mood="😢" onclick="setMood('😢')">😢</button>
+            </div>
+        </div>
+        
+        <span class="date-display" id="dateDisplay"></span>
+
+        <div class="textarea-container">
+            <textarea id="diaryText" placeholder="Dear Diary,
+
+Today I feel...
+What I'm grateful for...
+My intention for today is..."></textarea>
+            <div class="char-count"><span id="charCount">0</span> characters</div>
+        </div>
+
+        <div class="buttons">
+            <button class="save" onclick="saveEntry()">
+                <i class="fas fa-save"></i> Save Entry
+            </button>
+            <button class="download" onclick="downloadEntry()">
+                <i class="fas fa-download"></i> Download
+            </button>
+            <button class="clear" onclick="showClearConfirmation()">
+                <i class="fas fa-eraser"></i> Clear
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- PREVIOUS ENTRIES -->
+<div class="previous-entries" id="previousEntries">
+    <h2>Your Journal History</h2>
+    
+    <div class="entries-container" id="entriesContainer">
+        <!-- Entries will be dynamically added here -->
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>MindBloomPath</h3>
+            <p>A digital sanctuary for mental wellness through reflective writing. We believe in the healing power of putting thoughts to paper.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Resources</h3>
+            <p><a href="#" style="color:#c8e6d9; text-decoration:none;">Journaling Prompts</a></p>
+            <p><a href="#" style="color:#c8e6d9; text-decoration:none;">Meditation Guides</a></p>
+            <p><a href="#" style="color:#c8e6d9; text-decoration:none;">Mental Health Articles</a></p>
+            <p><a href="#" style="color:#c8e6d9; text-decoration:none;">Community Forum</a></p>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Have questions or feedback? We'd love to hear from you.</p>
+            <p><i class="fas fa-envelope" style="margin-right:10px;"></i> hello@mindbloompath.com</p>
+        </div>
+    </div>
+    
+    <div class="copyright">
+        <p>&copy; 2023 MindBloomPath. All rights reserved. | Designed with ❤️ for mental wellness</p>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="confirmationModal">
+    <div class="modal-content">
+        <h3>Clear Entry</h3>
+        <p>Are you sure you want to clear your current diary entry? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button class="confirm-btn yes" onclick="clearEntry()">Yes, Clear</button>
+            <button class="confirm-btn no" onclick="hideModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// DOM Elements
+const diaryText = document.getElementById('diaryText');
+const charCount = document.getElementById('charCount');
+const dateDisplay = document.getElementById('dateDisplay');
+const entriesContainer = document.getElementById('entriesContainer');
+const confirmationModal = document.getElementById('confirmationModal');
+const themeToggle = document.getElementById('themeToggle');
+const streakCount = document.getElementById('streakCount');
+const entryCount = document.getElementById('entryCount');
+const avgTime = document.getElementById('avgTime');
+
+// App State
+let currentMood = '😊';
+let entries = [];
+let startTime = new Date();
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current date
+    const today = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateDisplay.textContent = today.toLocaleDateString('en-US', options);
+    
+    // Load saved data
+    loadEntries();
+    loadTheme();
+    updateStats();
+    
+    // Set up event listeners
+    diaryText.addEventListener('input', updateCharCount);
+    themeToggle.addEventListener('click', toggleTheme);
+    
+    // Start timing the session
+    startTime = new Date();
+    
+    // Set initial mood button as active
+    document.querySelector('.mood-btn[data-mood="😊"]').classList.add('active');
+    
+    // Update character count
+    updateCharCount();
+});
+
+// Update character count
+function updateCharCount() {
+    charCount.textContent = diaryText.value.length;
+}
+
+// Set mood
+function setMood(mood) {
+    currentMood = mood;
+    
+    // Update active button
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.getAttribute('data-mood') === mood) {
+            btn.classList.add('active');
+        }
+    });
+}
+
+// Save entry
+function saveEntry() {
+    const text = diaryText.value.trim();
+    if(text.length === 0) {
+        alert('Please write something before saving.');
+        return;
+    }
+    
+    // Calculate writing time
+    const endTime = new Date();
+    const timeSpent = Math.round((endTime - startTime) / 1000 / 60); // in minutes
+    
+    const entry = {
+        id: Date.now(),
+        date: new Date().toISOString(),
+        text: text,
+        mood: currentMood,
+        timeSpent: timeSpent,
+        preview: text.substring(0, 150) + (text.length > 150 ? '...' : '')
+    };
+    
+    // Add to entries array
+    entries.unshift(entry);
+    
+    // Save to localStorage
+    localStorage.setItem('mindbloomEntries', JSON.stringify(entries));
+    
+    // Update UI
+    updateEntriesDisplay();
+    updateStats();
+    
+    // Reset timer for next entry
+    startTime = new Date();
+    
+    // Show confirmation
+    alert(`Entry saved successfully! 🎉\n\nYou spent ${timeSpent} minutes reflecting today.`);
+}
+
+// Load entries from localStorage
+function loadEntries() {
+    const saved = localStorage.getItem('mindbloomEntries');
+    if(saved) {
+        entries = JSON.parse(saved);
+        updateEntriesDisplay();
+    }
+}
+
+// Update entries display
+function updateEntriesDisplay() {
+    entriesContainer.innerHTML = '';
+    
+    if(entries.length === 0) {
+        entriesContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--light-text);">
+                <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                <h3>No entries yet</h3>
+                <p>Start your journaling journey by writing your first entry!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    entries.forEach(entry => {
+        const entryDate = new Date(entry.date);
+        const formattedDate = entryDate.toLocaleDateString('en-US', { 
+            month: 'short', 
+            day: 'numeric', 
+            year: 'numeric' 
+        });
+        
+        const entryElement = document.createElement('div');
+        entryElement.className = 'entry-card';
+        entryElement.innerHTML = `
+            <div class="entry-date">
+                <span>${formattedDate}</span>
+                <span class="entry-mood">${entry.mood}</span>
+            </div>
+            <div class="entry-preview">${entry.preview}</div>
+            <div class="entry-actions">
+                <button class="entry-btn" onclick="viewEntry(${entry.id})">
+                    <i class="fas fa-eye"></i> View
+                </button>
+                <button class="entry-btn" onclick="editEntry(${entry.id})">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="entry-btn" onclick="deleteEntry(${entry.id})">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        `;
+        
+        entriesContainer.appendChild(entryElement);
+    });
+}
+
+// View entry
+function viewEntry(id) {
+    const entry = entries.find(e => e.id === id);
+    if(entry) {
+        alert(`Entry from ${new Date(entry.date).toLocaleDateString()}\n\n${entry.text}`);
+    }
+}
+
+// Edit entry
+function editEntry(id) {
+    const entry = entries.find(e => e.id === id);
+    if(entry) {
+        diaryText.value = entry.text;
+        setMood(entry.mood);
+        updateCharCount();
+        
+        // Scroll to diary section
+        document.querySelector('.diary-section').scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Delete entry
+function deleteEntry(id) {
+    if(confirm('Are you sure you want to delete this entry?')) {
+        entries = entries.filter(e => e.id !== id);
+        localStorage.setItem('mindbloomEntries', JSON.stringify(entries));
+        updateEntriesDisplay();
+        updateStats();
+    }
+}
+
+// Download entry
+function downloadEntry() {
+    const text = diaryText.value;
+    if(text.length === 0) {
+        alert('Please write something before downloading.');
+        return;
+    }
+    
+    const today = new Date();
+    const dateStr = today.toISOString().split('T')[0];
+    const filename = `MindBloom_Journal_${dateStr}.txt`;
+    
+    const content = `MindBloomPath Journal Entry\nDate: ${today.toLocaleDateString()}\nMood: ${currentMood}\n\n${text}\n\n---\nRecorded with ❤️ at MindBloomPath.com`;
+    
+    const blob = new Blob([content], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+}
+
+// Clear entry
+function showClearConfirmation() {
+    if(diaryText.value.trim().length === 0) {
+        alert('The diary is already empty.');
+        return;
+    }
+    
+    confirmationModal.style.display = 'flex';
+}
+
+function hideModal() {
+    confirmationModal.style.display = 'none';
+}
+
+function clearEntry() {
+    diaryText.value = '';
+    updateCharCount();
+    hideModal();
+    startTime = new Date(); // Reset timer
+}
+
+// Theme toggle
+function loadTheme() {
+    const isDarkMode = localStorage.getItem('mindbloomDarkMode') === 'true';
+    if(isDarkMode) {
+        document.body.classList.add('dark-mode');
+    }
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    localStorage.setItem('mindbloomDarkMode', isDarkMode);
+}
+
+// Update stats
+function updateStats() {
+    // Streak calculation (simplified)
+    if(entries.length > 0) {
+        // Simple streak logic - for demo purposes
+        const streak = Math.min(entries.length, 14);
+        streakCount.textContent = streak;
+        
+        // Add animation
+        streakCount.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+            streakCount.style.transform = 'scale(1)';
+        }, 300);
+    }
+    
+    // Entry count
+    entryCount.textContent = entries.length;
+    
+    // Average time
+    if(entries.length > 0) {
+        const totalTime = entries.reduce((sum, entry) => sum + entry.timeSpent, 0);
+        const avg = Math.round(totalTime / entries.length);
+        avgTime.textContent = avg + 'm';
+    }
+}
+
+// Helper functions
+function startWriting() {
+    document.querySelector('.diary-section').scrollIntoView({ behavior: 'smooth' });
+    diaryText.focus();
+}
+
+function showPreviousEntries() {
+    document.getElementById('previousEntries').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+    <title>Mind Bloom</title>
+</head>
+<body>
+
+    <header>
+       <div class="logo-section">
+    <img src="nature/min.jpg" alt="logo" class="logo-icon">
+    <h1 class="logo-text">Mind Bloom Path</h1>
+</div>
+
+        <div class="bx bx-menu" id="menu-icon"></div>
+
+        <ul class="navbar">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li> <a href="#peace">peace</a></li>
+            <li><a href="#review">Review</a></li>
+            
+            
+        </ul>
+
+      <div class="top-btn">
+    <a href="login.html" class="nav-btn" id="authBtn">Sign in</a>
+    
+<script>
+    const authBtn = document.getElementById('authBtn');
+
+    // Check if user is logged in
+    function updateButton() {
+        const loggedIn = localStorage.getItem('loggedIn') === 'true';
+        authBtn.textContent = loggedIn ? 'Sign Out' : 'Sign In';
+    }
+
+    // Toggle login state
+    authBtn.addEventListener('click', () => {
+        const loggedIn = localStorage.getItem('loggedIn') === 'true';
+        if (loggedIn) {
+            localStorage.setItem('loggedIn', 'false');
+            alert('You have signed out.');
+        } else {
+            localStorage.setItem('loggedIn', 'true');
+            alert('You have signed in.');
+        }
+        updateButton();
+    });
+
+    // Initialize button text on page load
+    updateButton();
+</script>
+   
+</div>
+
+
+
+
+    </header>
+
+    <section class="home" id="home">
+        <div class="home-content">
+            <h3>Heal your heart</h3>
+            <h1>Lift your spirit</h1>
+            <h3><span class="multiple-text">We're here to help you feel better</span></h3>
+            <p>Start your journey each morning with hope in your heart, and you will always find joy waiting at the end of the day.</p>
+            <a href="#" class="btn"> Join us </a>
+
+        </div>
+        
+        <div class="home-img">
+            <img src="nature/nature1.jpg" alt="Home Image">
+        </div>
+    </section>
+
+    <section class="services" id="services">
+    <h2 class="heading">Our <span>Services</span></h2>
+
+    <div class="services-content">
+
+        <a href="moodchange.html" class="row">
+            <img src="nature/Daily Positivity & Motivation.jpg" alt="Daily Positivity & Motivation">
+            <h4>Daily Positivity & Motivation</h4>
+        </a>
+
+        <a href="stress-helper.html" class="row">
+            <img src="nature/Relaxation & Stress Relief.jpg" alt="Relaxation & Stress Relief">
+            <h4>Relaxation & Stress Relief</h4>
+        </a>
+
+        
+        <a href="journel.html" class="row">
+            <img src="nature/diary.webp" alt="Daily Reflection Journal">
+            <h4>Daily Reflection Journal</h4>
+        </a>
+
+        <a href="laugh.html" class="row">
+            <img src="nature/laugh.jpg" alt="Fun & Laughing Activities">
+            <h4>Fun & Laughing Activities</h4>
+        </a>
+
+        <a href="community.html" class="row">
+            <img src="nature/Community & Support Forum.jpg" alt="Community & Support Forum">
+            <h4>Community & Support Forum</h4>
+        </a>
+
+        <a href="growth.html" class="row">
+            <img src="nature/Learning & Growth (Premium Service).webp" alt="Learning & Growth">
+            <h4>Learning & Growth (Premium Service)</h4>
+        </a>
+
+    </div>
+</section>
+
+
+   <section class="about" id="about">
+    <div class="about-img reveal">
+        <img src="nature/mindpeace.jpg" alt="Lotus">
+    </div>
+
+    <div class="about-content reveal">
+        <h2 class="heading">Why Choose Us?</h2>
+        <p>We combine positivity, mindfulness, relaxation, and community support — everything you need for your mental well-being.</p>
+        <p>Start every day with uplifting quotes, simple routines, and gentle reminders that help you stay consistent.</p>
+        <p>Our activities are based on proven wellness techniques but presented in a simple, easy-to-follow way.</p>
+        <p>Designed to connect emotionally, with options for Tamil + English users, so you feel right at home.</p>
+        <a href="aboutus.html" class="btn">Read More</a>
+    </div>
+</section>
+
+
+ 
+    
+    <section class="peace-section"  id="peace">
+        <div class="container">
+            <div class="hero-section">
+                <div class="text-content">
+                    <h1>Find Your <strong>Inner Peace</strong></h1>
+                    <p class="subtitle">Discover the transformative power of mindfulness and meditation. Experience moments of tranquility that reconnect you with yourself and the world around you.</p>
+                </div>
+                
+                <div class="image-container">
+                    <img src="https://public.youware.com/users-website-assets/prod/26ce8202-d85b-4f0b-b80b-e6a3d473e45d/e83c0f0a079a4a1aace7342a0c926aa2.jpg" alt="Woman meditating in peaceful nature setting">
+                    <div class="image-overlay">
+                        <p>Embrace the stillness of nature and the clarity of a focused mind.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div id="modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                </div>
+            </div>
+
+            <div class="experience-grid">
+                <div class="experience-card" onclick="showModal('explore')">
+                    <span class="card-icon">🌿</span>
+                    <h3 class="card-title">Explore Nature</h3>
+                    <p class="card-description">Immerse yourself in the beauty of natural landscapes and discover the healing power of the outdoors.</p>
+                </div>
+                <div class="experience-card" onclick="showModal('observe')">
+                    <span class="card-icon">✨</span>
+                    <h3 class="card-title">Mindful Observation</h3>
+                    <p class="card-description">Practice being present by observing the world around you with curiosity and wonder.</p>
+                </div>
+                <div class="experience-card" onclick="showModal('listen')">
+                    <span class="card-icon">🎵</span>
+                    <h3 class="card-title">Listen Deeply</h3>
+                    <p class="card-description">Tune into the subtle sounds of nature and your inner voice through mindful listening practices.</p>
+                </div>
+                <div class="experience-card" onclick="showModal('reflect')">
+                    <span class="card-icon">💭</span>
+                    <h3 class="card-title">Reflect Within</h3>
+                    <p class="card-description">Take time for introspection and self-discovery through guided reflection exercises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+
+
+<section class="review" id="review">
+    <div class="review-box">
+        <h2 class="heading">Client <span>Reviews</span></h2>
+
+        <div class="wrapper">
+            <div class="review-item reveal">
+                <img src="clients/client.jpg" alt="John">
+                <h2>John</h2>
+                <div class="rating">
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                </div>
+                <p>This platform has truly transformed my daily routine. The mindfulness exercises are easy to follow and incredibly effective.</p>
+            </div>
+
+            <div class="review-item reveal">
+                <img src="clients/client2.jpg" alt="Sarah">
+                <h2>Sarah</h2>
+                <div class="rating">
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                </div>
+                <p>The community support and daily motivation have helped me stay consistent with my mental wellness journey.</p>
+            </div>
+
+            <div class="review-item reveal">
+                <img src="clients/client3.jpg" alt="Kisho">
+                <h2>Kisho</h2>
+                <div class="rating">
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                </div>
+                <p>As someone who speaks both Tamil and English, I appreciate the bilingual options that make me feel at home.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SCROLL ANIMATION SCRIPT -->
+<script>
+    function revealOnScroll() {
+        let reveals = document.querySelectorAll('.reveal');
+
+        reveals.forEach((elem) => {
+            let elemTop = elem.getBoundingClientRect().top;
+            let windowHeight = window.innerHeight - 100;
+
+            if (elemTop < windowHeight) {
+                elem.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+</script>
+
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Mind Bloom Path</h3>
+                <p>A digital wellness platform with culturally-inspired modules to promote relaxation, connection, and belonging.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#plans">Plans</a></li>
+                    <li><a href="#review">Reviews</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Wellness Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Meditation Guides</a></li>
+                    <li><a href="#">Mindfulness Practices</a></li>
+                    <li><a href="#">Mental Health Resources</a></li>
+                    <li><a href="#">Community Guidelines</a></li>
+                    <li><a href="#">Research & Studies</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class='bx bx-envelope'></i> hello@mindbloompath.com</li>
+                    <li><i class='bx bx-phone'></i> +1 234 567 8900</li>
+                    <li><i class='bx bx-map'></i> Global Community</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 Mind Bloom Path. All rights reserved. Designed to promote inclusivity and emotional connection.</p>
+        </div>
+    </footer>
+
+    <script>
+        const modalData = {
+            explore: {
+                title: "Explore Nature",
+                description: "Connect with nature and experience walking meditation, observing every step and detail. Immerse yourself in the beauty of natural landscapes and discover the healing power of the outdoors."
+            },
+            observe: {
+                title: "Mindful Observation",
+                description: "Learn to notice small details in your surroundings and practice presence. Practice being present by observing the world around you with curiosity and wonder."
+            },
+            listen: {
+                title: "Listen Deeply",
+                description: "Hear the sounds of nature and your inner thoughts through mindful listening. Tune into the subtle sounds of nature and your inner voice through mindful listening practices."
+            },
+            reflect: {
+                title: "Reflect Within",
+                description: "Take time for introspection and self-discovery through reflection and meditation. Take time for introspection and self-discovery through guided reflection exercises."
+            }
+        };
+
+        function showModal(type){
+            const modal = document.getElementById('modal');
+            modal.style.display = 'flex';
+            document.getElementById('modalTitle').textContent = modalData[type].title;
+            document.getElementById('modalDescription').textContent = modalData[type].description;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(){
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal if user clicks outside
+        window.onclick = function(event){
+            const modal = document.getElementById('modal');
+            if(event.target === modal){
+                closeModal();
+            }
+        }
+
+
+
+
+        
+    </script>
+
+</body>
+</html>
+<!-- test -->
